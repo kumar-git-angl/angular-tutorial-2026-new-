@@ -13,7 +13,11 @@ dotenv.config();
 
 const app = express();
 
-await initDb();
+try {
+  await initDb();
+} catch (err) {
+  console.error("Database initialization failed:", err);
+}
 
 const server = new ApolloServer({
   typeDefs,
