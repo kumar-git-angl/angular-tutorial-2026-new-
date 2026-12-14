@@ -1,10 +1,19 @@
-import pg, { Pool } from "pg";
+import pg from "pg";
 import dotenv from "dotenv";
 
 dotenv.config();
 
 export const pool = new pg.Pool({
   connectionString: process.env.DATABASE_URL,
+  // Required by most cloud Postgres providers (Neon, Supabase, Render, etc.)
+  ssl:
+    process.env.NODE_ENV === "production" || process.env.VERCEL
+      ? { rejectUnauthorized: false }
+      : false,
+  // Keep pool size low per serverless instance to prevent "too many clients" errors
+  max: 5,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 5000,
 });
 
 export async function initDb() {

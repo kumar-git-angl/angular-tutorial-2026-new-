@@ -1,5 +1,8 @@
+import express from "express";
+import cors from "cors";
 import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
+import { expressMiddleware } from "@as-integrations/express5";
 import dotenv from "dotenv";
 import jwt from "jsonwebtoken";
 import { typeDefs } from "./schema.js";
@@ -8,6 +11,8 @@ import { initDb } from "./db.js";
 
 dotenv.config();
 
+const app = express();
+
 await initDb();
 
 const server = new ApolloServer({
@@ -15,24 +20,58 @@ const server = new ApolloServer({
   resolvers,
 });
 
-const { url } = await startStandaloneServer(server, {
-  listen: { port: Number(process.env.PORT) || 4000 },
-  context: async ({ req }) => {
-    const authHeader = req.headers.authorization || "";
-    const token = authHeader.replace("Bearer ", "").trim();
-    console.log("auth header:", authHeader);
+await server.start();
 
-    if (token) {
-      try {
-        const user = jwt.verify(token, process.env.JWT_SECRET);
-        console.log("user:", user);
-        return { user };
-      } catch {
-        return { user: null };
+app.use(cors());
+app.use(express.json());
+
+// Mount GraphQL at /graphql (or "/" if you want it at the root URL)
+app.use(
+  "/graphql",
+  expressMiddleware(server, {
+    context: async ({ req }) => {
+      const authHeader = req.headers.authorization || "";
+      const token = authHeader.replace("Bearer ", "").trim();
+
+      if (token) {
+        try {
+          const user = jwt.verify(token, process.env.JWT_SECRET);
+          return { user };
+        } catch {
+          return { user: null };
+        }
       }
-    }
-    return { user: null };
-  },
-});
+      return { user: null };
+    },
+  }),
+);
 
-console.log(`Apollo Server ready at ${url}`);
+// Only listen on a port during local development
+if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
+  const port = Number(process.env.PORT) || 4000;
+  app.listen(port, () => {
+    console.log(`Apollo Server ready at http://localhost:${port}/graphql`);
+  });
+}
+// const { url } = await startStandaloneServer(server, {
+//   listen: { port: Number(process.env.PORT) || 4000 },
+//   context: async ({ req }) => {
+//     const authHeader = req.headers.authorization || "";
+//     const token = authHeader.replace("Bearer ", "").trim();
+//     console.log("auth header:", authHeader);
+
+//     if (token) {
+//       try {
+//         const user = jwt.verify(token, process.env.JWT_SECRET);
+//         console.log("user:", user);
+//         return { user };
+//       } catch {
+//         return { user: null };
+//       }
+//     }
+//     return { user: null };
+//   },
+// });
+
+// Export the Express app for Vercel
+export default app;
