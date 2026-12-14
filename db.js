@@ -13,7 +13,7 @@ export const pool = new pg.Pool({
   // Keep pool size low per serverless instance to prevent "too many clients" errors
   max: 5,
   idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 5000,
+  connectionTimeoutMillis: 10000,
 });
 
 export async function initDb() {

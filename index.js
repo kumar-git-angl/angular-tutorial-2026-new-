@@ -25,6 +25,10 @@ await server.start();
 app.use(cors());
 app.use(express.json());
 
+app.get("/", (req, res) => {
+  res.send("GraphQL Backend is live! Use /graphql for queries.");
+});
+
 // Mount GraphQL at /graphql (or "/" if you want it at the root URL)
 app.use(
   "/graphql",
