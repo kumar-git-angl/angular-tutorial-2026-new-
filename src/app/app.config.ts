@@ -27,7 +27,7 @@ export const appConfig: ApplicationConfig = {
       const httpLink = inject(HttpLink);
       return {
         link: httpLink.create({
-          uri: 'https://angular-tutorial-2026-new-mjddv3m0v-start-from-zero.vercel.app/graphql',
+          uri: 'https://angular-tutorial-2026-new-qid3ndo39-start-from-zero.vercel.app/graphql',
         }),
         cache: new InMemoryCache(),
       };
