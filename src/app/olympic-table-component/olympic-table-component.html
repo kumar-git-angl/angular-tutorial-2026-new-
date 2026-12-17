@@ -1,0 +1,174 @@
+<div class="table-wrapper" [class.dark-theme]="isDarkMode()">
+  <!-- Top Toolbar: On-Click Filters & Dark Mode Toggle -->
+  <div class="table-toolbar">
+    <div class="filter-group">
+      <input
+        type="text"
+        placeholder="Athlete or country..."
+        [value]="draftSearch()"
+        (input)="draftSearch.set($any($event.target).value)"
+        (keyup.enter)="applyFilters(draftSearch(), draftSport())"
+      />
+
+      <select [value]="draftSport()" (change)="onSportSelect($event)">
+        <option [value]="">All Sports</option>
+        @for (sport of sports(); track sport) {
+          <option [value]="sport" [selected]="draftSport() === sport">{{ sport }}</option>
+        }
+      </select>
+
+      <button
+        type="button"
+        class="btn-primary rounded-[2vw] px-[1vw] py-[1vw]"
+        (click)="applyFilters(draftSearch(), draftSport())"
+        [disabled]="isLoading()"
+      >
+        Apply Filter
+      </button>
+
+      @if (appliedSearch() || appliedSport()) {
+        <button type="button" (click)="resetFilters()" [disabled]="isLoading()">Reset</button>
+      }
+    </div>
+
+    <button type="button" class="theme-toggle" (click)="toggleDarkMode()">
+      {{ isDarkMode() ? '☀️ Light Mode' : '🌙 Dark Mode' }}
+    </button>
+  </div>
+
+  <!-- Table Body -->
+  <div class="table-container" [class.loading-state]="isLoading()">
+    @if (isLoading()) {
+      <div class="loading-overlay">Loading...</div>
+    }
+
+    <table>
+      <thead>
+        <tr>
+          <th class="sortable" (click)="onSort('athlete')">
+            Athlete
+            <span class="sort-icon">{{
+              sortColumn() === 'athlete' ? (sortDirection() === 'asc' ? '▲' : '▼') : '⇅'
+            }}</span>
+          </th>
+          <th class="sortable" (click)="onSort('age')">
+            Age
+            <span class="sort-icon">{{
+              sortColumn() === 'age' ? (sortDirection() === 'asc' ? '▲' : '▼') : '⇅'
+            }}</span>
+          </th>
+          <th class="sortable" (click)="onSort('country')">
+            Country
+            <span class="sort-icon">{{
+              sortColumn() === 'country' ? (sortDirection() === 'asc' ? '▲' : '▼') : '⇅'
+            }}</span>
+          </th>
+          <th class="sortable" (click)="onSort('year')">
+            Year
+            <span class="sort-icon">{{
+              sortColumn() === 'year' ? (sortDirection() === 'asc' ? '▲' : '▼') : '⇅'
+            }}</span>
+          </th>
+          <th class="sortable" (click)="onSort('sport')">
+            Sport
+            <span class="sort-icon">{{
+              sortColumn() === 'sport' ? (sortDirection() === 'asc' ? '▲' : '▼') : '⇅'
+            }}</span>
+          </th>
+          <th class="sortable" (click)="onSort('gold')">
+            Gold
+            <span class="sort-icon">{{
+              sortColumn() === 'gold' ? (sortDirection() === 'asc' ? '▲' : '▼') : '⇅'
+            }}</span>
+          </th>
+          <th class="sortable" (click)="onSort('silver')">
+            Silver
+            <span class="sort-icon">{{
+              sortColumn() === 'silver' ? (sortDirection() === 'asc' ? '▲' : '▼') : '⇅'
+            }}</span>
+          </th>
+          <th class="sortable" (click)="onSort('bronze')">
+            Bronze
+            <span class="sort-icon">{{
+              sortColumn() === 'bronze' ? (sortDirection() === 'asc' ? '▲' : '▼') : '⇅'
+            }}</span>
+          </th>
+          <th class="sortable" (click)="onSort('total')">
+            Total
+            <span class="sort-icon">{{
+              sortColumn() === 'total' ? (sortDirection() === 'asc' ? '▲' : '▼') : '⇅'
+            }}</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (winner of winners(); track $index) {
+          <tr>
+            <td>{{ winner.athlete || 'Team / Unknown' }}</td>
+            <td>{{ winner.age ?? '-' }}</td>
+            <td>{{ winner.country }}</td>
+            <td>{{ winner.year }}</td>
+            <td>{{ winner.sport }}</td>
+            <td>{{ winner.gold }}</td>
+            <td>{{ winner.silver }}</td>
+            <td>{{ winner.bronze }}</td>
+            <td>
+              <strong>{{ winner.total }}</strong>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="9" class="empty-state">No Olympic records match your filters.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination Controls -->
+  <div class="pagination-controls">
+    <span>
+      Showing <strong>{{ totalItems() === 0 ? 0 : (currentPage() - 1) * pageSize() + 1 }}</strong> –
+      <strong>{{ Math.min(currentPage() * pageSize(), totalItems()) }}</strong> of
+      <strong>{{ totalItems() }}</strong> records
+    </span>
+
+    <div class="pagination-buttons">
+      <button
+        type="button"
+        [disabled]="currentPage() <= 1 || isLoading()"
+        (click)="onPageChange(1)"
+      >
+        First
+      </button>
+      <button
+        type="button"
+        [disabled]="currentPage() <= 1 || isLoading()"
+        (click)="onPageChange(currentPage() - 1)"
+      >
+        Previous
+      </button>
+      <button
+        type="button"
+        [disabled]="currentPage() >= totalPages() || isLoading()"
+        (click)="onPageChange(currentPage() + 1)"
+      >
+        Next
+      </button>
+      <button
+        type="button"
+        [disabled]="currentPage() >= totalPages() || isLoading()"
+        (click)="onPageChange(totalPages())"
+      >
+        Last
+      </button>
+    </div>
+
+    <select (change)="onPageSizeChange($event)">
+      <option [value]="15" selected>15 rows</option>
+      <option [value]="50">50 rows</option>
+      <option [value]="100">100 rows</option>
+      <option value="all">All ({{ totalItems() }} records)</option>
+    </select>
+  </div>
+</div>

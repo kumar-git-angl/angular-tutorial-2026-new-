@@ -1,0 +1,37 @@
+<main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- <div class="max-w-lg mx-auto mt-10 p-6 border rounded">
+    <h2 class="text-2xl font-bold mb-4">Dashboard</h2>
+    @if (user(); as u) {
+      <p class="mb-2">
+        Welcome, <strong>{{ u.username }}</strong>
+      </p>
+      <p class="text-sm text-gray-600 mb-6">Email: {{ u.email }}</p>
+    } @else {
+      <p class="text-sm text-gray-500 mb-6">Loading profile...</p>
+    }
+    <button (click)="onLogout()" class="bg-red-600 text-white px-4 py-2 rounded">Logout</button>
+  </div> -->
+  <div class="flex justify-center items-center py-4 bg-gray-100">
+    <mat-button-toggle-group [value]="router.url">
+      <mat-button-toggle
+        value="/home/pagination"
+        routerLink="/home/pagination"
+        matButton="filled"
+        matTooltip="Pagination"
+        routerLinkActive="mat-button-toggle-checked"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >Ag-GridPagination</mat-button-toggle
+      ><br />
+      <mat-button-toggle
+        value="/home/mat-pagination"
+        routerLink="/home/mat-pagination"
+        matButton="filled"
+        matTooltip="Mat Pagination"
+        routerLinkActive="mat-button-toggle-checked"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >Mat-Pagination</mat-button-toggle
+      >
+    </mat-button-toggle-group>
+  </div>
+  <router-outlet />
+</main>

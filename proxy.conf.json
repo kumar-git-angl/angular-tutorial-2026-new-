@@ -1,0 +1,7 @@
+{
+  "/graphql": {
+    "target": "https://angular-tutorial-2026-new-17mq1zgwt-start-from-zero.vercel.app",
+    "secure": true,
+    "changeOrigin": true
+  }
+}
