@@ -18,13 +18,17 @@ export class Olympic {
     return this.allData$.pipe(
       delay(500),
       map((allRecords) => {
-        const term = filters.search.toLowerCase();
+        const term = filters.search.trim().toLowerCase();
+        const sport = filters.sport.trim().toLowerCase();
         let filteredRecords = allRecords.filter((record) => {
-          return (
+          const matchesSearch =
+            !term ||
             record.athlete.toLowerCase().includes(term) ||
             record.country.toLowerCase().includes(term) ||
-            record.sport.toLowerCase().includes(term)
-          );
+            record.sport.toLowerCase().includes(term);
+          const matchesSport = !sport || record.sport.toLowerCase() === sport;
+
+          return matchesSearch && matchesSport;
         });
         // 2. Sort
         if (filters.sortColumn) {

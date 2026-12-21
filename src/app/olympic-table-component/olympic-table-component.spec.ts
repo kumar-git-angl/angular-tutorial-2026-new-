@@ -18,4 +18,20 @@ describe('OlympicTableComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should apply filters from the button while a request is loading', () => {
+    const applyFilters = vi.spyOn(component, 'applyFilters');
+    component.isLoading.set(true);
+    component.draftSearch.set('Michael');
+    component.draftSport.set('Swimming');
+    fixture.detectChanges();
+
+    const applyButton = fixture.nativeElement.querySelector(
+      '.btn-primary',
+    ) as HTMLButtonElement;
+
+    expect(applyButton.disabled).toBe(false);
+    applyButton.click();
+    expect(applyFilters).toHaveBeenCalledWith('Michael', 'Swimming');
+  });
 });
