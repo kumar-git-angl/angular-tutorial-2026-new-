@@ -34,4 +34,14 @@ describe('OlympicTableComponent', () => {
     applyButton.click();
     expect(applyFilters).toHaveBeenCalledWith('Michael', 'Swimming');
   });
+
+  it('should use an empty value for All Sports', () => {
+    fixture.detectChanges();
+
+    const allSportsOption = fixture.nativeElement.querySelector(
+      'option',
+    ) as HTMLOptionElement;
+
+    expect(allSportsOption.value).toBe('');
+  });
 });

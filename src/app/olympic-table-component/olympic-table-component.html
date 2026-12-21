@@ -11,9 +11,9 @@
       />
 
       <select [value]="draftSport()" (change)="onSportSelect($event)">
-        <option [value]="">All Sports</option>
+        <option value="">All Sports</option>
         @for (sport of sports(); track sport) {
-          <option [value]="sport" [selected]="draftSport() === sport">{{ sport }}</option>
+          <option [value]="sport">{{ sport }}</option>
         }
       </select>
 
