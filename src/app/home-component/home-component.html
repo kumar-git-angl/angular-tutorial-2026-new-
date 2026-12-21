@@ -12,26 +12,30 @@
     <button (click)="onLogout()" class="bg-red-600 text-white px-4 py-2 rounded">Logout</button>
   </div> -->
   <div class="flex justify-center items-center py-4 bg-gray-100">
-    <mat-button-toggle-group [value]="router.url">
-      <mat-button-toggle
-        value="/home/pagination"
+    <div class="flex gap-2">
+      <button
+        type="button"
+        matButton="filled"
         routerLink="/home/pagination"
-        matButton="filled"
         matTooltip="Pagination"
-        routerLinkActive="mat-button-toggle-checked"
+        routerLinkActive="active"
+        [attr.aria-pressed]="router.url === '/home/pagination'"
         [routerLinkActiveOptions]="{ exact: true }"
-        >Ag-GridPagination</mat-button-toggle
-      ><br />
-      <mat-button-toggle
-        value="/home/mat-pagination"
-        routerLink="/home/mat-pagination"
-        matButton="filled"
-        matTooltip="Mat Pagination"
-        routerLinkActive="mat-button-toggle-checked"
-        [routerLinkActiveOptions]="{ exact: true }"
-        >Mat-Pagination</mat-button-toggle
       >
-    </mat-button-toggle-group>
+        Ag-GridPagination
+      </button>
+      <button
+        type="button"
+        matButton="filled"
+        routerLink="/home/mat-pagination"
+        matTooltip="Mat Pagination"
+        routerLinkActive="active"
+        [attr.aria-pressed]="router.url === '/home/mat-pagination'"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Mat-Pagination
+      </button>
+    </div>
   </div>
   <router-outlet />
 </main>

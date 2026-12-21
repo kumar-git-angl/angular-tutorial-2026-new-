@@ -1,6 +1,5 @@
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../services/auth-service';
@@ -12,7 +11,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     RouterLink,
     RouterLinkActive,
     MatButtonModule,
-    MatButtonToggleModule,
     MatTooltipModule,
   ],
   selector: 'app-home-component',
